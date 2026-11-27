@@ -10,3 +10,4 @@
       delta_theta_speed: 0.05
       max_lin_vel: 10.0
       max_ang_vel: 10.0
+      print_commands: true
