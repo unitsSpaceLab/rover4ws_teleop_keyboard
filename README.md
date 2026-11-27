@@ -4,7 +4,7 @@ A ROS2 package implementing a teleoperation node for mobile robots, and mainly u
 
 ## Dependencies
 ### Python dependecies
-(Also listed in *pkgs_python_requirements.txt* of the *archimede_rover* repo)
+(Also listed in *pkgs_python_requirements.txt* of the [*archimede_rover*](https://github.com/unitsSpaceLab/archimede_rover/tree/ros2_lyrical) repo)
 
 * pynput
 
@@ -13,9 +13,10 @@ A ROS2 package implementing a teleoperation node for mobile robots, and mainly u
 change <ros2_ws> with name of the ROS2 workspace
 ```
 cd ~/<ros2_ws>/src
-git clone -b ros2_humble https://github.com/unitsSpaceLab/rover4ws_teleop_keyboard.git
+git clone -b ros2_lyrical https://github.com/unitsSpaceLab/rover4ws_teleop_keyboard.git
 cd ..
-colcon build    # or: colcon build --packages-select robot4ws_teleop_keyboard
+colcon build --symlink-install
+# or: colcon build --symlink-install --packages-select robot4ws_teleop_keyboard
 ```
 
 
@@ -26,10 +27,6 @@ The basic command is
 
 
 ## Notes
-- The launch file invokes the p310Venv python virtual environment with archimede dependencies, check and update the absolute path for it.
+- The launch file invokes the p314Venv python virtual environment with archimede dependencies, check and update the absolute path for it.
 
 - The package is based on pynput keyboard listener which, in some cases, might not capture the keyboard when some applications are in focus. Check [this](https://community.frame.work/t/solved-pynput-module-not-working-properly-on-framework-with-ubuntu-22-04/27548) for more info.
-
-
-
-

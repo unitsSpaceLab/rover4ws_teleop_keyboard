@@ -20,7 +20,7 @@ def generate_launch_description():
         description='Use simulation time'
     )
     arg_python_venv_prefix = DeclareLaunchArgument(
-        "env", default_value=TextSubstitution(text=(os.path.join(os.environ['HOME'],"p310Venv/bin/python3.10"))),
+        "env", default_value=TextSubstitution(text=(os.path.join(os.environ['HOME'],"p314Venv/bin/python3"))),
         description="Absolute path to the python environment to use"
     )
     arg_teleop_keyboard_ns = DeclareLaunchArgument(
