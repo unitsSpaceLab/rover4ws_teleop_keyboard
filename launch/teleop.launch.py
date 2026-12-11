@@ -9,10 +9,6 @@ from ament_index_python.packages import get_package_share_directory
 
 
 def generate_launch_description():
-    # node parameters file
-    param_file = os.path.join(get_package_share_directory('robot4ws_teleop_keyboard'),
-                            'config','params.yaml')
-
     # Launch arguments
     arg_use_sim_time = DeclareLaunchArgument(
         'use_sim_time',
@@ -27,14 +23,19 @@ def generate_launch_description():
         "ns_teleop", default_value=TextSubstitution(text="Archimede"),
         description="Namespace of the teleop_keyboard node"
     )
+    arg_param_file = DeclareLaunchArgument(
+        "param_file",
+        default_value=TextSubstitution(text=os.path.join(get_package_share_directory('robot4ws_teleop_keyboard'),'config','params.yaml')),
+        description="Path to the parameter file"
+    )
 
-    #launch the node
+    # Node launcher
     teleop_keyboard_node = Node(
         name='teleop_keyboard',
         package='robot4ws_teleop_keyboard',
         namespace=LaunchConfiguration('ns_teleop'),
         executable='teleop_keyboard',
-        parameters=[param_file,
+        parameters=[LaunchConfiguration('param_file'),
             {'use_sim_time': LaunchConfiguration('use_sim_time')}],
         prefix=[LaunchConfiguration('env')],
     )
@@ -42,6 +43,7 @@ def generate_launch_description():
     return LaunchDescription([
         arg_python_venv_prefix,
         arg_teleop_keyboard_ns,
+        arg_param_file,
         arg_use_sim_time,
         teleop_keyboard_node,
     ])
